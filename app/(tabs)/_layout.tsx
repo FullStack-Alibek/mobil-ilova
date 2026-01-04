@@ -1,35 +1,50 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Tabs, useRouter } from "expo-router";
+import { Appbar } from "react-native-paper";
+import { Image, StyleSheet, View } from "react-native";
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const router = useRouter();
 
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
+    <>
+      <Appbar.Header>
+        <View style={styles.gerbContainer}>
+          <Image
+            source={require("@/assets/icon/uz-gerb.png")}
+            style={styles.gerb}
+            resizeMode="contain"
+          />
+        </View>
+
+        <Appbar.Content
+          title="Uzun tumani hokimligi"
+          style={{ alignItems: "center" }}
+        />
+
+        <Appbar.Action
+          icon="account-circle"
+          onPress={() => router.push("/profile")}
+        />
+      </Appbar.Header>
+
+      <Tabs screenOptions={{ headerShown: false, tabBarStyle: { display: "none" } }}>
+        <Tabs.Screen name="index" />
+        <Tabs.Screen name="explore" />
+      </Tabs>
+    </>
   );
 }
+
+const styles = StyleSheet.create({
+  gerbContainer: {
+    width: 44,
+    height: 44,
+    marginLeft: 10,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  gerb: {
+    width: "100%",
+    height: "100%",
+  },
+});
